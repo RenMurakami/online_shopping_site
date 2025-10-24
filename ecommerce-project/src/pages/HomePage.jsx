@@ -1,16 +1,15 @@
+import axios from 'axios';
+
 import { Header } from "../components/Header";
 import { products } from "../../staeting-code/data/products";
 import "./HomePage.css";
 
 function HomePage() {
-  fetch("http://localhost:3000/api/products")
+  axios.get("http://localhost:3000/api/products")
     .then((response) => {
-      return response.json();
-    })
-    .then((data) => {
-      console.log(data);
+      response.data
     });
-    
+
   return (
     <>
       <Header />
