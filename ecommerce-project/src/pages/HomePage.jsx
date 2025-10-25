@@ -3,12 +3,11 @@ import { useEffect, useState } from 'react';
 import { Header } from "../components/Header";
 import "./HomePage.css";
 
-function HomePage(cart) {
+function HomePage({cart}) {
   const [products, setProducts] = useState([]);
-  
 
   useEffect(() => {
-    axios.get("http://localhost:3000/api/products")
+    axios.get("/api/products")
     .then((response) => {
       setProducts(response.data);
     });
@@ -45,7 +44,7 @@ function HomePage(cart) {
           <a className="cart-link header-link" href="/checkout">
             <img className="cart-icon" src="images/icons/cart-icon.png" />
             <div className="cart-quantity">3</div>
-            <div className="cart-text">Cart</div>
+            <div className="cart-text">cart</div>
           </a>
         </div>
       </div>
